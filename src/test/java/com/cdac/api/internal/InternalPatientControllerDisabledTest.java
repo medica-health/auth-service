@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -19,6 +20,10 @@ class InternalPatientControllerDisabledTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    /** SecurityConfig's resource server needs a decoder; the real one lives in JwtService, outside this slice. */
+    @MockitoBean
+    private JwtDecoder jwtDecoder;
 
     @MockitoBean
     private PhonePatientService service;

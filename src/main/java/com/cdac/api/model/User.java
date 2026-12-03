@@ -18,7 +18,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * An account (auth.users, created by Flyway V1). express-api reads this table directly
+ * An account (auth.users, created by Flyway V1). No other service reads this table; they call /api/internal/users/**
  * (id, email, full_name, phone, role, enabled), so those columns are a cross-service contract.
  */
 @Entity

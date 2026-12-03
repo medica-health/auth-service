@@ -2,7 +2,9 @@ package com.cdac.api.mail;
 
 /**
  * Transactional email through Resend (https://resend.com). SKELETON: describes the design.
- * express-api sends appointment emails the same way (src/services/mailer.service.ts), so keep
+ * MIGRATION NOTE: notification-service now owns email and SMS (POST /api/internal/notifications
+ * with type EMAIL_VERIFICATION, PASSWORD_RESET or ACCOUNT_CREATED and data.link). Prefer calling it
+ * over sending from here, so every message is logged in one place (FR-NOT-4). If this stays, keep
  * the two consistent: same sender, same layout, same "log and continue" failure policy.
  *
  * <h2>Config ({@code app.mail.*} in application.yml)</h2>
