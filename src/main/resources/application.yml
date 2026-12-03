@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: spring-api
+    name: auth-service
   profiles:
     active: ${APP_ENV:development}
 
