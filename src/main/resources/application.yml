@@ -1,16 +1,11 @@
 server:
-  port: ${PORT:8080}
+  port: ${PORT:8081}
 
 spring:
   application:
-    name: spring-api
+    name: auth-service
   profiles:
     active: ${APP_ENV:development}
-
-  # MongoDB - document data
-  data:
-    mongodb:
-      uri: ${MONGO_URI:mongodb://localhost:27017/cdac_db}
 
   # PostgreSQL (+ PostGIS) - main database. This service owns the `auth` schema.
   datasource:
@@ -19,7 +14,7 @@ spring:
     password: ${DB_PASSWORD:postgres}
 
   # Flyway creates and migrates the `auth` schema (src/main/resources/db/migration).
-  # express-api's `app` schema references auth.users, so this must run first.
+  # Other services refer to users only by auth.users.id and read them through /api/internal/users/**.
   flyway:
     enabled: true
     schemas: auth
@@ -34,6 +29,12 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        # Store and read timestamptz in UTC regardless of the JVM/host zone.
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
 
 app:
   cors:
@@ -44,7 +45,7 @@ app:
   internal:
     api-key: ${API_KEY:}
 
-  # JWT contract shared with express-api: HS256 over JWT_SECRET,
+  # JWT contract shared with every service (verify only): HS256 over JWT_SECRET,
   # claims sub (user id), email, name, role, iss, aud, iat, exp.
   jwt:
     secret: ${JWT_SECRET:}

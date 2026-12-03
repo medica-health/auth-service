@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
  * {@code ROLE_ADMIN} (SecurityConfig). SKELETON: endpoints are documented only.
  *
  * <p>Domain administration (doctor verification, specializations, receptionist ↔ doctor
- * assignments, stats) lives in express-api under {@code /api/admin/*}. This controller only
+ * assignments, stats) lives in clinic-doctor-, user- and appointment-service. This controller only
  * manages identities.
  *
  * <h2>GET /api/admin/users?role=&amp;q=&amp;enabled=&amp;page=&amp;size=</h2>
