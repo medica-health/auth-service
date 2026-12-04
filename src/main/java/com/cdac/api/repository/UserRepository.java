@@ -5,6 +5,7 @@ import com.cdac.api.model.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface UserRepository extends JpaRepository<User, UUID> {
+public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificationExecutor<User> {
 
     /** Pass a lower-cased email: auth.users.email is stored lower-case. */
     Optional<User> findByEmail(String email);
@@ -20,6 +21,9 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     boolean existsByEmail(String email);
 
     boolean existsByRole(Role role);
+
+    /** Enabled accounts with this role; guards against removing the last enabled ADMIN. */
+    long countByRoleAndEnabledTrue(Role role);
 
     Page<User> findByRole(Role role, Pageable pageable);
 

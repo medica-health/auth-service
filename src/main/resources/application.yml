@@ -54,14 +54,18 @@ app:
     access-token-ttl: ${JWT_ACCESS_TTL:15m}
     refresh-token-ttl: ${JWT_REFRESH_TTL:7d}
 
-  # Transactional email via Resend (password reset, email verification). See mail/ResendMailService.
-  # Empty api-key -> emails are logged instead of sent (local dev).
-  mail:
-    resend-api-key: ${RESEND_API_KEY:}
-    from: ${MAIL_FROM:MediCare <onboarding@resend.dev>}
-    reply-to: ${MAIL_REPLY_TO:}
-    # Base URL of the web app, for links in emails (reset password, verify email)
-    app-base-url: ${APP_BASE_URL:http://localhost:3000}
+  # Web app base URL, for the links in verification / reset / invite emails.
+  base-url: ${APP_BASE_URL:http://localhost:3000}
+
+  # Emails are sent by notification-service (POST /api/internal/notifications, X-Api-Key).
+  # Empty -> the link is only logged (local dev without the stack). Never empty in production.
+  notification-service-url: ${NOTIFICATION_SERVICE_URL:}
+
+  # Lifetimes of the emailed single-use tokens (only their SHA-256 hash is stored).
+  auth:
+    verification-token-ttl: ${VERIFICATION_TOKEN_TTL:24h}
+    reset-token-ttl: ${RESET_TOKEN_TTL:30m}
+    invite-token-ttl: ${INVITE_TOKEN_TTL:72h}
 
   # First-boot admin account (created only if no ADMIN exists). See config/AdminSeeder.
   seed-admin:
